@@ -1,12 +1,3 @@
-"""Абстрактные интерфейсы модулей.
-
-Каждый модуль реализует свой интерфейс, а остальные пользуются только им:
-
-* Repository — хранилище (требования, средства, оргмеры, профили);
-* Importer   — загрузка данных из файлов (JSON, Excel, выгрузки реестров);
-* Optimizer  — алгоритм подбора оптимального набора.
-"""
-
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -26,32 +17,31 @@ from app.core.models import (
 
 
 class NotFoundError(KeyError):
-    """Запрошенная запись не найдена в хранилище."""
+    pass
 
 
 
 
 class Repository(ABC):
-    """Хранилище справочников."""
 
     @abstractmethod
     def list_requirements(self) -> list[Requirement]: ...
 
     @abstractmethod
     def get_requirement(self, req_id: str) -> Requirement:
-        """Бросает NotFoundError, если записи нет."""
+        pass
 
     @abstractmethod
     def upsert_requirement(self, req: Requirement) -> None:
-        """Добавить или заменить запись с тем же id."""
+        pass
 
     @abstractmethod
     def delete_requirement(self, req_id: str) -> None:
-        """Бросает NotFoundError, если записи нет."""
+        pass
 
     @abstractmethod
     def list_items(self, kind: ItemKind | None = None) -> list[Item]:
-        """Все элементы или только указанного типа."""
+        pass
 
     @abstractmethod
     def get_item(self, item_id: str) -> Item: ...
@@ -70,7 +60,7 @@ class Repository(ABC):
     def replace_item_coverage(
         self, item_id: str, expected: list[str], covers: list[str]
     ) -> Item | None:
-        """Сохранить связи и вернуть позицию или None при конфликте изменений."""
+        pass
 
     @abstractmethod
     def list_profiles(self) -> list[Profile]: ...
@@ -86,53 +76,42 @@ class Repository(ABC):
 
     @abstractmethod
     def import_bundle(self, bundle: DataBundle) -> int:
-        """Записать набор данных. Возвращает число записанных записей."""
+        pass
 
     @abstractmethod
     def export_bundle(self) -> DataBundle:
-        """Выгрузить всю базу."""
+        pass
 
     @abstractmethod
     def uncovered_requirements(self) -> list[Requirement]:
-        """Требования, которые не закрывает ни одно средство или мера."""
+        pass
 
 
 
 
 class Importer(ABC):
-    """Загрузчик данных из файла.
-
-    Импортёр не пишет в хранилище сам: он разбирает файл и возвращает
-    DataBundle и список ошибок, а запись выполняет API.
-    """
 
     name: ClassVar[str]
-    """Короткое имя для URL: /api/admin/import/{name}"""
 
     title: ClassVar[str]
-    """Название для интерфейса администратора."""
 
     target: ClassVar[Literal["requirements", "items", "profiles", "bundle"]]
 
     extensions: ClassVar[tuple[str, ...]] = ()
-    """Допустимые расширения файлов, например ('.xlsx',)."""
 
     @abstractmethod
     def parse(self, path: Path) -> tuple[DataBundle, list[str]]:
-        """Разобрать файл: (корректные записи, человекочитаемые ошибки)."""
+        pass
 
 
 
 
 class Optimizer(ABC):
-    """Алгоритм подбора набора средств и мер. Получает только Problem."""
 
     name: ClassVar[str]
-    """Короткое уникальное имя алгоритма."""
 
     title: ClassVar[str]
     exact: ClassVar[bool]
-    """True — точный алгоритм, False — приближённый."""
 
     description: ClassVar[str] = ""
     supports_pareto: ClassVar[bool] = False
@@ -142,17 +121,7 @@ class Optimizer(ABC):
     def solve(
         self, problem: Problem, mode: OptimizeMode = "min_cost", budget: float | None = None
     ) -> Solution:
-        """Найти лучший набор.
-
-        min_cost:     все обязательные закрыты, стоимость минимальна;
-        max_coverage: стоимость <= budget, обязательные закрыты,
-                      число закрытых требований максимально.
-        Если допустимого решения нет — Solution с feasible=False.
-        """
+        pass
 
     def pareto(self, problem: Problem) -> list[Solution]:
-        """Парето-фронт «стоимость / число закрытых требований».
-
-        Необязательный метод: переопределяется, если supports_pareto = True.
-        """
         raise NotImplementedError

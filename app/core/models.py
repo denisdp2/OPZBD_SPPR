@@ -1,5 +1,3 @@
-"""Общие модели данных для API, хранилища, импорта и расчётов."""
-
 from __future__ import annotations
 
 from datetime import date
@@ -8,17 +6,8 @@ from typing import Dict, List, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 ItemKind = Literal["tool", "org"]
-"""Тип элемента защиты: tool — средство защиты (СЗИ/ПО), org — организационная мера."""
 
 OptimizeMode = Literal["min_cost", "max_coverage", "compromise"]
-"""Постановка задачи оптимизации.
-
-min_cost      — взвешенное покрытие (Weighted Set Cover): закрыть обязательные
-                требования с минимальной стоимостью;
-max_coverage  — максимальное покрытие: как можно больше требований в бюджете
-                (обязательные при этом должны быть закрыты).
-compromise    — баланс стоимости, покрытия и срока внедрения на Парето-фронте.
-"""
 
 
 class _Model(BaseModel):
@@ -28,7 +17,6 @@ class _Model(BaseModel):
 
 
 class Requirement(_Model):
-    """Требование (мера из нормативного документа), например «ИАФ.1»."""
 
     id: str = Field(..., min_length=1, description="Уникальный код, например 'ИАФ.1'")
     group: str = Field("", description="Группа мер, например 'ИАФ'")
@@ -38,11 +26,6 @@ class Requirement(_Model):
 
 
 class Item(_Model):
-    """Средство защиты или организационная мера. Единый пул для выбора.
-
-    Поле ``covers`` — список id требований, которые закрывает элемент.
-    Сопоставление задаётся вручную через интерфейс администратора.
-    """
 
     id: str = Field(..., min_length=1)
     kind: ItemKind
@@ -61,11 +44,6 @@ class Item(_Model):
 
 
 class Profile(_Model):
-    """Профиль обязательности: какие требования обязательны в данном случае.
-
-    Пример: «Значимый объект КИИ, 3 категория». Обязательность зависит от
-    случая, а не от требования, поэтому хранится отдельно.
-    """
 
     id: str = Field(..., min_length=1)
     name: str = Field(..., min_length=1)
@@ -74,7 +52,6 @@ class Profile(_Model):
 
 
 class DataBundle(_Model):
-    """Полный набор справочников. Формат импорта/экспорта базы целиком."""
 
     requirements: List[Requirement] = Field(default_factory=list)
     items: List[Item] = Field(default_factory=list)
@@ -84,7 +61,6 @@ class DataBundle(_Model):
 
 
 class Candidate(_Model):
-    """Выбранный пользователем элемент и введённая им стоимость."""
 
     item_id: str
     capex: float = Field(0, ge=0, description="Стоимость внедрения, руб.")
@@ -93,7 +69,6 @@ class Candidate(_Model):
 
 
 class Scenario(_Model):
-    """Что выбрал пользователь в модуле принятия решений."""
 
     profile_id: Optional[str] = Field(None, description="Профиль обязательности")
     mandatory: Optional[List[str]] = Field(
@@ -112,7 +87,6 @@ class Scenario(_Model):
 
 
 class Problem(_Model):
-    """Данные для расчёта, собранные из сценария и справочников."""
 
     requirements: List[str]
     mandatory: List[str]
@@ -127,7 +101,6 @@ class Problem(_Model):
 
 
 class EvaluationResult(_Model):
-    """Результат кнопки «Оценить»."""
 
     all_mandatory_covered: bool
     uncovered_mandatory: List[str]
@@ -147,7 +120,6 @@ class EvaluationResult(_Model):
 
 
 class Solution(_Model):
-    """Один найденный набор элементов."""
 
     algorithm: str
     selected: List[str]

@@ -1,5 +1,3 @@
-"""Разбор Excel-выгрузки реестра российского ПО без доступа к БД и сети."""
-
 from __future__ import annotations
 
 import html

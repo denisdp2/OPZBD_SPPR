@@ -1,5 +1,3 @@
-"""Хеширование паролей без внешних зависимостей."""
-
 from __future__ import annotations
 
 import hashlib

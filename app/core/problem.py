@@ -1,5 +1,3 @@
-"""Сборка задачи из сценария пользователя и подсчёт готового набора."""
-
 from __future__ import annotations
 
 from app.core.cover import expand_covers
@@ -8,16 +6,14 @@ from app.core.models import Problem, Scenario, Solution
 
 
 class ScenarioError(ValueError):
-    """Сценарий ссылается на несуществующие данные или противоречив."""
+    pass
 
 
 def item_cost(capex: float, opex_month: float, period_months: float) -> float:
-    """Полная стоимость элемента за период: внедрение + эксплуатация × период."""
     return float(capex) + float(opex_month) * float(period_months)
 
 
 def build_problem(scenario: Scenario, repo: Repository) -> Problem:
-    """Собрать данные для расчёта из сценария и справочников."""
     requirements = list(dict.fromkeys(scenario.requirements))
     known = set(requirements)
     for req_id in requirements:
@@ -76,7 +72,6 @@ def build_problem(scenario: Scenario, repo: Repository) -> Problem:
 def make_solution(
     problem: Problem, selected: list[str], algorithm: str, *, include_free_items: bool = True
 ) -> Solution:
-    """Посчитать стоимость и покрытие набора."""
     by_id = {item.id: item for item in problem.items}
     known = set(problem.requirements)
     chosen: list[str] = []

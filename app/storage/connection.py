@@ -1,5 +1,3 @@
-"""SQLite connection with JSON helpers for the Windows Python 3.8 build."""
-
 import json
 import sqlite3
 from contextlib import closing

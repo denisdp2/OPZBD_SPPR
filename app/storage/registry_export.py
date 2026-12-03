@@ -1,5 +1,3 @@
-"""Excel-экспорт текущего отфильтрованного реестра."""
-
 from __future__ import annotations
 
 import io

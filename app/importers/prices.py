@@ -1,5 +1,3 @@
-"""Эвристический разбор стоимости: сумма — подсказка для администратора, не тариф."""
-
 import asyncio
 import io
 import ipaddress
@@ -184,7 +182,6 @@ def classify(content: bytes) -> PriceResult:
 
 
 async def validate_url(url: str) -> None:
-    """Выгрузка содержит внешние ссылки: локальные адреса загружать нельзя."""
     parsed = urlsplit(url)
     if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username:
         raise ValueError("Допустимы только внешние HTTP(S) ссылки без авторизации")

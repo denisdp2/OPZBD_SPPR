@@ -1,5 +1,3 @@
-"""Предложения по покрытию и обмен таблицами проверки."""
-
 from __future__ import annotations
 
 import re

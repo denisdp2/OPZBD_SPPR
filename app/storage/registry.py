@@ -1,5 +1,3 @@
-"""Хранилище метаданных и цен Реестра российского ПО."""
-
 from __future__ import annotations
 
 from contextlib import closing

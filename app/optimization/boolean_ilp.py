@@ -1,5 +1,3 @@
-"""Точное покрытие: динамика по маскам внутри независимых групп требований."""
-
 from __future__ import annotations
 
 from app.optimization.encoding import CoverInstance

@@ -1,8 +1,3 @@
-"""HTTP API. Справочники и импорт работают через интерфейс Repository.
-
-Подбор набора идёт через алгоритмы из app.optimization. Описание API: /docs.
-"""
-
 import json
 import mimetypes
 import sqlite3
@@ -112,7 +107,6 @@ def create_app(
 
     @api.post("/shutdown", tags=["service"])
     def shutdown() -> dict:
-        """Завершить работу программы."""
         if on_shutdown is None:
             raise HTTPException(status_code=501, detail="Недоступно в этом режиме запуска")
         on_shutdown()
@@ -192,7 +186,6 @@ def create_app(
 
     @api.post("/evaluate", tags=["decision"])
     def evaluate(scenario: Scenario) -> EvaluationResult:
-        """Оценить покрытие и стоимость выбранного пользователем набора."""
         return evaluate_problem(problem_from(scenario))
 
     def problem_from(scenario: Scenario):
@@ -233,7 +226,6 @@ def create_app(
 
     @api.post("/optimize", tags=["decision"])
     async def optimize(req: OptimizeRequest) -> Solution:
-        """Подбор оптимального набора выбранным алгоритмом."""
         if req.mode == "max_coverage" and req.budget is None:
             raise HTTPException(
                 status_code=422, detail="Для режима максимального покрытия нужен бюджет"
@@ -257,7 +249,6 @@ def create_app(
 
     @api.post("/pareto", tags=["decision"])
     async def pareto(req: OptimizeRequest) -> List[Solution]:
-        """Парето-фронт «стоимость / число закрытых требований»."""
         problem = problem_from(req.scenario)
         optimizer = optimizer_from(req.algorithm)
         event, wrapped = run_cancellable(lambda: optimizer.pareto(problem))
@@ -275,7 +266,6 @@ def create_app(
 
     @api.post("/pareto/3d", tags=["decision"])
     async def pareto_3d(req: OptimizeRequest) -> List[Solution]:
-        """Трёхкритериальный фронт: стоимость↓, срок внедрения↓, покрытие↑."""
         problem = problem_from(req.scenario)
         event, wrapped = run_cancellable(lambda: pareto_front_3d(problem))
         try:
@@ -372,7 +362,6 @@ def create_app(
 
     @admin.get("/gaps")
     def gaps() -> List[Requirement]:
-        """Требования, которые не закрывает ни одно средство или мера."""
         return repo.uncovered_requirements()
 
     @admin.get("/coverage/review.xlsx")
@@ -696,7 +685,6 @@ def create_app(
         refresh: bool = False,
         limit: int = Query(100, ge=1, le=1000),
     ) -> dict:
-        """Параметр limit задаёт размер порции, а не общий объём задачи."""
         try:
             result = registry.start(retry, limit, refresh)
         except ValueError as exc:

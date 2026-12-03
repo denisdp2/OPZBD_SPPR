@@ -1,5 +1,3 @@
-"""Запуск из исходников: python run.py  (это же точка входа для PyInstaller)."""
-
 import sys
 
 

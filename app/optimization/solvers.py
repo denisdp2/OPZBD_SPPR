@@ -1,5 +1,3 @@
-"""Подбор набора: булево программирование, ветви и границы, жадное покрытие и Парето."""
-
 from __future__ import annotations
 
 import time
@@ -58,7 +56,6 @@ class BooleanILPOptimizer(Optimizer):
 
 
 class BranchBoundOptimizer(Optimizer):
-    """ дискретный поиск по переменным «брать / не брать»."""
 
     name = "branch-bound"
     title = "Ветви и границы"
@@ -90,7 +87,6 @@ class BranchBoundOptimizer(Optimizer):
 
 
 class GreedyCoverOptimizer(Optimizer):
-    """Комбинаторная эвристика покрытия множества (приближённый алгоритм)."""
 
     name = "greedy-cover"
     title = "Жадное покрытие"
@@ -120,7 +116,6 @@ class GreedyCoverOptimizer(Optimizer):
 
 
 class MultiObjectiveOptimizer(Optimizer):
-    """Компромисс по стоимости, покрытию и сроку внедрения."""
 
     name = "multiobjective"
     title = "Компромисс по стоимости, покрытию и сроку"

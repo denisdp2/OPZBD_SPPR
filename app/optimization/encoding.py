@@ -1,5 +1,3 @@
-"""Общая 0-1 постановка: какое требование закрывает каждый кандидат."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

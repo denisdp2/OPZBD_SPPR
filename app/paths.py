@@ -1,9 +1,3 @@
-"""Пути к ресурсам и данным при запуске из исходников и портативной сборки.
-
-Пути считаются от расположения программы, поскольку рабочая папка при запуске
-может быть другой.
-"""
-
 from __future__ import annotations
 
 import logging
@@ -17,17 +11,14 @@ APP_NAME = "szi-sppr"
 
 
 def is_frozen() -> bool:
-    """True, если программа запущена из сборки PyInstaller."""
     return bool(getattr(sys, "frozen", False))
 
 
 def project_root() -> Path:
-    """Корень репозитория (в режиме разработки)."""
     return Path(__file__).resolve().parent.parent
 
 
 def resource_dir() -> Path:
-    """Папка с ресурсами, вшитыми в сборку (frontend/)."""
     if is_frozen():
         return Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
     return project_root()
@@ -49,16 +40,6 @@ def _is_writable(p: Path) -> bool:
 
 
 def data_dir() -> Path:
-    """Папка для изменяемых данных: база, сохранённые сценарии.
-
-    Порядок поиска:
-      1. переменная окружения SZI_DATA_DIR;
-      2. в сборке: data/ рядом с исполняемым файлом или уровнем выше
-         (раскладка на флешке: SZI/szi/szi.exe + SZI/data/);
-      3. в разработке: data/ в корне репозитория.
-    Если папка недоступна для записи (флешка только для чтения),
-    используется ~/.szi-sppr/data.
-    """
     env = os.environ.get("SZI_DATA_DIR")
     if env:
         candidates = [Path(env)]

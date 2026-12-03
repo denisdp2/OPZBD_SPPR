@@ -1,5 +1,3 @@
-"""Тесты seed-данных: требования, оргмеры, профили обязательности."""
-
 import json
 from pathlib import Path
 
@@ -69,7 +67,6 @@ def test_org_items_are_org_and_cover_existing_requirements(bundle):
 
 
 def test_import_and_read_back(client):
-    """Проверяет импорт справочников через API и чтение сохранённых данных."""
     assert (
         client.post(
             "/api/auth/login", json={"login": "admin", "password": "admin"}

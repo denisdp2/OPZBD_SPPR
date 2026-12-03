@@ -1,5 +1,3 @@
-"""Оркестрация импорта и фонового сбора цен, независимо от HTTP и интерфейса."""
-
 from __future__ import annotations
 
 import asyncio

@@ -1,5 +1,3 @@
-"""Импорт реестра без браузера: python -m scripts.import_registry путь.xlsx/путь.db."""
-
 import argparse
 from pathlib import Path
 

@@ -1,4 +1,3 @@
-"""Safely connect the evaluation service to the current FastAPI app."""
 from __future__ import annotations
 
 import shutil
@@ -14,7 +13,6 @@ ROUTE_START = '    @api.post("/evaluate", tags=["decision"])\n'
 NEXT_ROUTE = "    def problem_from(req: OptimizeRequest):\n"
 NEW_ROUTE = '''    @api.post("/evaluate", tags=["decision"])
     def evaluate(scenario: Scenario) -> EvaluationResult:
-        """Оценить покрытие и стоимость выбранного пользователем набора."""
         try:
             problem = build_problem(scenario, repo)
         except ScenarioError as exc:
