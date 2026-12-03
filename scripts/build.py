@@ -37,7 +37,6 @@ LAUNCHERS = ROOT / "scripts" / "launchers"
 
 def os_tag() -> str:
     if platform.system() == "Windows" and sys.version_info[:2] == (3, 8):
-        # Use the interpreter architecture, including when x86 Python runs on x64 Windows.
         return "windows-legacy-x64" if sys.maxsize > 2**32 else "windows-legacy-x86"
     return {"Windows": "windows", "Linux": "linux", "Darwin": "macos"}.get(
         platform.system(), platform.system().lower()
@@ -45,7 +44,7 @@ def os_tag() -> str:
 
 
 def run_pyinstaller() -> Path:
-    sep = os.pathsep  # ';' на Windows, ':' на Linux
+    sep = os.pathsep
     tag = os_tag()
     distpath = DIST / "pyinstaller" / tag
     workpath = ROOT / "build" / tag
@@ -58,10 +57,9 @@ def run_pyinstaller() -> Path:
         "--specpath", str(workpath),
         "--paths", str(ROOT),
         "--add-data", f"{ROOT / 'frontend'}{sep}frontend",
-        # uvicorn подгружает часть модулей по строковым именам
         "--collect-submodules", "uvicorn",
         str(ROOT / "run.py"),
-    ]  # fmt: skip
+    ]
     print(">", " ".join(cmd))
     subprocess.run(cmd, check=True)
     return distpath / "szi"

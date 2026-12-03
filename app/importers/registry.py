@@ -179,7 +179,6 @@ class RegistryImporter(Importer):
             if not values.get("name") and re.match(r"№\s*\d+\s*[-–—]\s*Классификатор\b", raw):
                 continue
             try:
-                # Excel может хранить целые номера в числовых ячейках.
                 reg = int(raw[:-2] if raw.endswith(".0") else raw)
                 if reg in seen:
                     raise ValueError(f"повтор номера {reg}")

@@ -84,8 +84,6 @@ function mandatoryIds() {
   return [...(state.mandatoryOverride ?? profile()?.mandatory ?? [])].filter((id) => validIds.has(id));
 }
 
-// Стоимость и срок внедрения относятся к пользовательскому сценарию,
-// а не к карточке каталога. Ноль допустим; пустое значение означает, что поле не заполнено.
 function priceFor(item) {
   return state.prices.get(item.id) ?? { capex: "", opex_month: "", implement_days: "" };
 }
@@ -220,7 +218,6 @@ function candidateSubsets(scenario, maxItems = 16) {
     return subsets;
   }
 
-  // Не запускаем экспоненциальный локальный перебор для большого набора.
   const byCost = [...candidates].sort(
     (a, b) => candidateCost(a, scenario.period_months) - candidateCost(b, scenario.period_months),
   );
@@ -1290,7 +1287,6 @@ async function stopOptimization() {
   try {
     await workspaceService.cancelOptimization();
   } catch {
-    // Сервер уже мог завершить расчёт.
   }
   controller?.abort();
 }

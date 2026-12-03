@@ -1,7 +1,3 @@
-/* Отдельное интерактивное представление трёхкритериального фронта Парето.
- * Оси: стоимость за период (min), закрытые требования (max), срок внедрения (min).
- * Рендеринг без внешних библиотек: Canvas 2D + простая перспективная проекция.
- */
 const panel = document.querySelector("#pareto-3d-panel");
 if (panel) {
   const canvas = panel.querySelector("#pareto-3d-canvas");
@@ -19,8 +15,6 @@ if (panel) {
   const decimal = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
   const integer = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
   const view = { yaw: -0.62, pitch: 0.48, zoom: 1 };
-  // У каждого решения свой устойчивый цвет; выбранное алгоритмом дополнительно
-  // выделяется золотым кольцом, а недопустимые решения имеют форму ромба.
   const pointColors = [
     "#2463eb", "#0f8f83", "#7c3aed", "#d97706",
     "#c24170", "#527d23", "#087ea4", "#6d5aa6",
@@ -42,7 +36,6 @@ if (panel) {
   let filterSearch = null;
   let filterStatus = null;
   let filterCount = null;
-  // Индексы относятся к полному массиву points: цвет и номер не меняются при фильтрации.
   let visibleIndexes = new Set();
 
   function setStatus(message, kind = "info") {
@@ -105,7 +98,6 @@ if (panel) {
   }
 
   function pointColor(index) {
-    // Золотой угол распределяет оттенки по палитре и не повторяет первые 12 цветов.
     const hue = (index * 137.508) % 360;
     return `hsl(${hue.toFixed(1)} 68% 42%)`;
   }
@@ -415,7 +407,6 @@ if (panel) {
 
     renderPointInfo(tip, point, index, true);
     tip.hidden = false;
-    // После перерисовки измеряем карточку и не выпускаем её за границы графика.
     const margin = 10;
     const offset = 14;
     const tipWidth = tip.offsetWidth || 280;
@@ -450,7 +441,6 @@ if (panel) {
   }
 
   function project(point, maxima) {
-    // X — стоимость, Y — покрытие, Z — время внедрения.
     const x = normalize(point.cost, maxima.cost) - 0.5;
     const y = normalize(point.covered_count, maxima.coverage) - 0.5;
     const z = normalize(point.total_implementation_days, maxima.days) - 0.5;
@@ -498,7 +488,6 @@ if (panel) {
     const farCoverage = corner(0, 1, 1);
     const topFar = corner(1, 1, 1);
 
-    // Сетка и числовые отметки на каждой оси — шаг 20% диапазона.
     for (let step = 1; step < 5; step += 1) {
       const t = step / 5;
       const costTick = corner(t, 0, 0);
@@ -522,7 +511,6 @@ if (panel) {
       ctx.restore();
     }
 
-    // Рёбра каркаса.
     line(origin, costEnd, "#16324f", 2);
     line(origin, coverageEnd, "#16324f", 2);
     line(origin, daysEnd, "#b8872a", 2);
@@ -585,7 +573,6 @@ if (panel) {
       if (entry.point.feasible) {
         ctx.arc(entry.x, entry.y, radius, 0, Math.PI * 2);
       } else {
-        // Ромбом отмечаем варианты, в которых остаются незакрытые обязательные требования.
         ctx.moveTo(entry.x, entry.y - radius);
         ctx.lineTo(entry.x + radius, entry.y);
         ctx.lineTo(entry.x, entry.y + radius);
@@ -628,8 +615,6 @@ if (panel) {
       return;
     }
 
-    // API может возвращать Decimal как объект {source, parsedValue}.
-    // Нормализуем точки до построения графика и отображения карточек.
     const valid = Array.isArray(solutions)
       ? solutions
           .map(normalizePoint)
@@ -776,7 +761,6 @@ if (panel) {
     draw();
   });
   topButton?.addEventListener("click", () => {
-    // Взгляд вдоль оси покрытия: на плоскость «стоимость — время».
     view.yaw = -0.62;
     view.pitch = 1.12;
     view.zoom = 1;

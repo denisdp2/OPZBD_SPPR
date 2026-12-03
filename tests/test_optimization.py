@@ -44,8 +44,6 @@ def test_boolean_ilp_min_cost_covers_mandatory_cheapest():
     solution = get_optimizer("boolean-ilp").solve(problem, "min_cost")
     assert solution.feasible is True
     assert set(problem.mandatory) <= _covered(problem, solution.selected)
-    # IAM закрывает REQ-01 и REQ-02; обучение дешевле IAM, но без REQ-02.
-    # Минимум: security-training + access-regulation + log-monitoring = 8k+15k+70k.
     assert set(solution.selected) == {
         "security-training",
         "access-regulation",

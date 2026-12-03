@@ -55,7 +55,6 @@ class _FenwickMax:
     """Fenwick tree для максимума покрытия на префиксе времени."""
 
     def __init__(self, size: int) -> None:
-        # -1 отличает пустой префикс от решения, закрывающего 0 требований.
         self._tree = [-1] * (size + 1)
 
     def update(self, index: int, value: int) -> None:
@@ -98,8 +97,6 @@ def _global_frontier(solutions: list[Solution]) -> list[Solution]:
     feasible_tree = _FenwickMax(len(day_values))
     infeasible_tree = _FenwickMax(len(day_values))
 
-    # При равенстве стоимости сначала идут меньшие сроки, затем большее
-    # покрытие; допустимые варианты идут раньше недопустимых.
     rows.sort(
         key=lambda row: (
             float(row.cost),

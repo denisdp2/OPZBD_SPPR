@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-# Ищем начальные справочники в seed/, затем в data/.
 SEED = next(
     (
         p
@@ -26,7 +25,7 @@ def bundle():
 
 
 def test_counts(bundle):
-    assert len(bundle["requirements"]) == 115  # 96 мер + 19 мероприятий
+    assert len(bundle["requirements"]) == 115
     assert len(bundle["items"]) == 19
     assert {p["id"] for p in bundle["profiles"]} == {"K1", "K2", "K3"}
 

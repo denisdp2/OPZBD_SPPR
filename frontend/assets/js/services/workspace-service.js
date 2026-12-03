@@ -34,8 +34,6 @@ export const workspaceService = Object.freeze({
 
     const catalogEntries = [requirements, items, profiles];
     const anyCatalogLoaded = catalogEntries.some((entry) => entry.ok);
-    // Демо-набор используется только при полном отсутствии соединения с API.
-    // Пустой ответ работающего сервера не подменяем тестовыми записями.
     const usingExamples = !health && !anyCatalogLoaded;
     const pickCatalog = (entry, fallback) => {
       if (entry.ok) return entry.value;

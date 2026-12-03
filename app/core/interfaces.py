@@ -29,15 +29,11 @@ class NotFoundError(KeyError):
     """Запрошенная запись не найдена в хранилище."""
 
 
-# --------------------------------------------------------------------------- #
-#  Хранилище — app/storage
-# --------------------------------------------------------------------------- #
 
 
 class Repository(ABC):
     """Хранилище справочников."""
 
-    # ---- требования ----
     @abstractmethod
     def list_requirements(self) -> list[Requirement]: ...
 
@@ -53,7 +49,6 @@ class Repository(ABC):
     def delete_requirement(self, req_id: str) -> None:
         """Бросает NotFoundError, если записи нет."""
 
-    # ---- средства и меры ----
     @abstractmethod
     def list_items(self, kind: ItemKind | None = None) -> list[Item]:
         """Все элементы или только указанного типа."""
@@ -77,7 +72,6 @@ class Repository(ABC):
     ) -> Item | None:
         """Сохранить связи и вернуть позицию или None при конфликте изменений."""
 
-    # ---- профили обязательности ----
     @abstractmethod
     def list_profiles(self) -> list[Profile]: ...
 
@@ -90,7 +84,6 @@ class Repository(ABC):
     @abstractmethod
     def delete_profile(self, profile_id: str) -> None: ...
 
-    # ---- база целиком ----
     @abstractmethod
     def import_bundle(self, bundle: DataBundle) -> int:
         """Записать набор данных. Возвращает число записанных записей."""
@@ -104,9 +97,6 @@ class Repository(ABC):
         """Требования, которые не закрывает ни одно средство или мера."""
 
 
-# --------------------------------------------------------------------------- #
-#  Импорт — app/importers
-# --------------------------------------------------------------------------- #
 
 
 class Importer(ABC):
@@ -132,9 +122,6 @@ class Importer(ABC):
         """Разобрать файл: (корректные записи, человекочитаемые ошибки)."""
 
 
-# --------------------------------------------------------------------------- #
-#  Оптимизация — app/optimization
-# --------------------------------------------------------------------------- #
 
 
 class Optimizer(ABC):

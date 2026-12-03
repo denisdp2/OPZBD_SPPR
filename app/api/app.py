@@ -106,9 +106,6 @@ def create_app(
     api = APIRouter(prefix="/api")
     admin = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_admin)])
 
-    # ------------------------------------------------------------------ #
-    #  Служебное
-    # ------------------------------------------------------------------ #
     @api.get("/health", tags=["service"])
     def health() -> dict:
         return {"status": "ok", "version": __version__}
@@ -121,9 +118,6 @@ def create_app(
         on_shutdown()
         return {"status": "stopping"}
 
-    # ------------------------------------------------------------------ #
-    #  Вход / роли
-    # ------------------------------------------------------------------ #
     @api.post("/auth/register", status_code=201, tags=["auth"])
     def register(body: RegisterRequest) -> AuthUser:
         login = body.login.strip()
@@ -175,9 +169,6 @@ def create_app(
             raise HTTPException(status_code=401, detail="Нужна авторизация")
         return AuthUser(id=user.id, login=user.login, role=user.role)
 
-    # ------------------------------------------------------------------ #
-    #  Справочники
-    # ------------------------------------------------------------------ #
     @api.get("/requirements", tags=["catalog"])
     def list_requirements() -> List[Requirement]:
         return repo.list_requirements()
@@ -199,9 +190,6 @@ def create_app(
     def list_profiles() -> List[Profile]:
         return repo.list_profiles()
 
-    # ------------------------------------------------------------------ #
-    #  Принятие решений
-    # ------------------------------------------------------------------ #
     @api.post("/evaluate", tags=["decision"])
     def evaluate(scenario: Scenario) -> EvaluationResult:
         """Оценить покрытие и стоимость выбранного пользователем набора."""
@@ -300,9 +288,6 @@ def create_app(
             if app.state.opt_cancel is event:
                 app.state.opt_cancel = None
 
-    # ------------------------------------------------------------------ #
-    #  Администрирование
-    # ------------------------------------------------------------------ #
     @admin.get("/requirements/{req_id}")
     def get_requirement(req_id: str) -> Requirement:
         return repo.get_requirement(req_id)
@@ -741,12 +726,8 @@ def create_app(
     app.include_router(api)
     app.include_router(admin)
 
-    # ------------------------------------------------------------------ #
-    #  Фронтенд: статические файлы из frontend/, если они есть
-    # ------------------------------------------------------------------ #
     front = paths.frontend_dir()
     if front.is_dir():
-        # Windows may take the JavaScript MIME type from the user's registry.
         mimetypes.add_type("text/javascript", ".js")
         app.mount("/static", StaticFiles(directory=front), name="static")
 

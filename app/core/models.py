@@ -25,9 +25,6 @@ class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
-# --------------------------------------------------------------------------- #
-#  Справочники (хранятся в БД, редактируются через админку)
-# --------------------------------------------------------------------------- #
 
 
 class Requirement(_Model):
@@ -53,7 +50,6 @@ class Item(_Model):
     description: str = ""
     covers: List[str] = Field(default_factory=list)
 
-    # Поля, значимые для средств защиты (kind == "tool")
     vendor: str = ""
     fstec_certified: bool = False
     fstec_cert_no: Optional[str] = None
@@ -61,7 +57,6 @@ class Item(_Model):
     in_ru_software_registry: bool = False
     catalog_price: Optional[float] = Field(None, ge=0, allow_inf_nan=False)
 
-    # Время внедрения в днях.
     implement_days: Optional[float] = Field(None, ge=0)
 
 
@@ -86,9 +81,6 @@ class DataBundle(_Model):
     profiles: List[Profile] = Field(default_factory=list)
 
 
-# --------------------------------------------------------------------------- #
-#  Сценарий пользователя (вводится в UI, может сохраняться в файл)
-# --------------------------------------------------------------------------- #
 
 
 class Candidate(_Model):
@@ -117,9 +109,6 @@ class Scenario(_Model):
         return round(v, 1)
 
 
-# --------------------------------------------------------------------------- #
-#  Внутренняя постановка задачи — то, что получают оценка и оптимизация
-# --------------------------------------------------------------------------- #
 
 
 class Problem(_Model):
@@ -135,9 +124,6 @@ class Problem(_Model):
     )
 
 
-# --------------------------------------------------------------------------- #
-#  Результаты
-# --------------------------------------------------------------------------- #
 
 
 class EvaluationResult(_Model):

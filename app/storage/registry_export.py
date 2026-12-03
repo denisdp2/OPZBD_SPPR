@@ -35,7 +35,6 @@ def export_registry_xlsx(rows: list[dict]) -> bytes:
         ]
         for column_number, value in enumerate(values, 1):
             cell = sheet.cell(row_number, column_number, value)
-            # Текст из внешнего реестра не должен становиться формулой Excel.
             if isinstance(cell.value, str):
                 cell.data_type = "s"
         sheet.cell(row_number, 5).number_format = "#,##0.00"

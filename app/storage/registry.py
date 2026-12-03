@@ -220,7 +220,6 @@ class RegistryStore:
             value = row["record"].get(sort, row["record"]["reg_number"])
             return value.casefold().replace("ё", "е") if isinstance(value, str) else value
 
-        # Пустые цены всегда в конце, независимо от направления сортировки.
         known = [row for row in rows if key(row) is not None]
         unknown = [row for row in rows if key(row) is None]
         return sorted(known, key=key, reverse=descending) + unknown
@@ -231,7 +230,6 @@ class RegistryStore:
                 old = con.execute(
                     "SELECT data FROM registry WHERE reg_number=?", (number,)
                 ).fetchone()
-                # Не записывать результат по старой ссылке после параллельного импорта.
                 if old and canonical_links(
                     RegistryRecord.model_validate_json(old[0]).cost_url
                 ) == canonical_links(url):

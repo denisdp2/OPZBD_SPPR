@@ -34,7 +34,6 @@ def _json_set(document, path, value):
 def connect(path) -> sqlite3.Connection:
     con = sqlite3.connect(path)
     if not _has_json():
-        # Catalog queries use two JSON operations over top-level object fields.
         con.create_function("json_extract", 2, _json_extract, deterministic=True)
         con.create_function("json_set", 3, _json_set, deterministic=True)
     return con

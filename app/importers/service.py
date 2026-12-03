@@ -50,7 +50,6 @@ class RegistryService:
             fresh = record.to_item()
             previous = existing.get(fresh.id)
             if previous is not None:
-                # Обновляем только поля, принадлежащие источнику.
                 fresh = previous.model_copy(
                     update={
                         "name": fresh.name,
@@ -128,7 +127,6 @@ class RegistryService:
         async def worker(client):
             while not self.stop_requested.is_set() and not queue.empty():
                 url, numbers = queue.get_nowait()
-                # Даже некорректная ссылка должна давать ошибку одной записи, не всей задачи.
                 try:
                     host = urlsplit(url).hostname or ""
                 except ValueError:

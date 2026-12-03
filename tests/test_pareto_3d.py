@@ -28,13 +28,10 @@ def test_three_objective_front_keeps_cost_time_coverage_tradeoffs():
         for solution in front
     }
 
-    # A и B дают одинаковое покрытие, но отличаются стоимостью и сроком.
-    # A+C и B+C закрывают два требования: первый дешевле, второй быстрее.
     assert (10, 5, 1, True) in points
     assert (20, 1, 1, True) in points
     assert (15, 6, 2, True) in points
     assert (25, 2, 2, True) in points
-    # D дороже и дольше A+C при том же покрытии, поэтому исключается.
     assert (20, 10, 2, True) not in points
 
 
