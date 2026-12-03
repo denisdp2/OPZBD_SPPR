@@ -42,9 +42,11 @@ Draw.io Integration, а в README они показываются как обы�
 
 ```bash
 python -m venv .venv
-# Linux:   source .venv/bin/activate
-# Windows: .venv\Scripts\activate
+```
 
+Активируйте окружение командой `source .venv/bin/activate` в Linux или `.venv\Scripts\activate` в Windows. Затем выполните команды ниже.
+
+```bash
 pip install -e ".[dev]"
 python run.py
 ```

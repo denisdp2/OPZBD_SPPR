@@ -1,5 +1,3 @@
-"""Замеры точных методов: python -m scripts.benchmark_optimization --sizes 30 60 100."""
-
 import argparse
 import json
 import random
@@ -35,7 +33,7 @@ def problem_for(kind: str, count: int) -> Problem:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Замеры времени работы точных алгоритмов")
     parser.add_argument("--sizes", nargs="+", type=int, default=[30, 60, 100])
     args = parser.parse_args()
     for count in args.sizes:

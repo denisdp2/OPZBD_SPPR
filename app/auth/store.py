@@ -1,5 +1,3 @@
-"""SQLite-хранилище пользователей и сессий."""
-
 from __future__ import annotations
 
 import secrets

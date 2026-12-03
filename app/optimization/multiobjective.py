@@ -38,7 +38,6 @@ def _ideal_distance(points: list[Solution]) -> Solution:
 
 
 def _neutral_free(problem: Problem, selected: list[str]) -> list[str]:
-    """Бесплатные позиции без срока не меняют ни один из трёх критериев."""
     chosen = list(selected)
     seen = set(chosen)
     known = set(problem.requirements)

@@ -1,8 +1,3 @@
-"""HTTP API. Справочники и импорт работают через интерфейс Repository.
-
-Подбор набора идёт через алгоритмы из app.optimization. Описание API: /docs.
-"""
-
 import json
 import mimetypes
 import sqlite3
@@ -106,24 +101,17 @@ def create_app(
     api = APIRouter(prefix="/api")
     admin = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_admin)])
 
-    # ------------------------------------------------------------------ #
-    #  Служебное
-    # ------------------------------------------------------------------ #
     @api.get("/health", tags=["service"])
     def health() -> dict:
         return {"status": "ok", "version": __version__}
 
     @api.post("/shutdown", tags=["service"])
     def shutdown() -> dict:
-        """Завершить работу программы."""
         if on_shutdown is None:
             raise HTTPException(status_code=501, detail="Недоступно в этом режиме запуска")
         on_shutdown()
         return {"status": "stopping"}
 
-    # ------------------------------------------------------------------ #
-    #  Вход / роли
-    # ------------------------------------------------------------------ #
     @api.post("/auth/register", status_code=201, tags=["auth"])
     def register(body: RegisterRequest) -> AuthUser:
         login = body.login.strip()
@@ -175,9 +163,6 @@ def create_app(
             raise HTTPException(status_code=401, detail="Нужна авторизация")
         return AuthUser(id=user.id, login=user.login, role=user.role)
 
-    # ------------------------------------------------------------------ #
-    #  Справочники
-    # ------------------------------------------------------------------ #
     @api.get("/requirements", tags=["catalog"])
     def list_requirements() -> List[Requirement]:
         return repo.list_requirements()
@@ -199,12 +184,8 @@ def create_app(
     def list_profiles() -> List[Profile]:
         return repo.list_profiles()
 
-    # ------------------------------------------------------------------ #
-    #  Принятие решений
-    # ------------------------------------------------------------------ #
     @api.post("/evaluate", tags=["decision"])
     def evaluate(scenario: Scenario) -> EvaluationResult:
-        """Оценить покрытие и стоимость выбранного пользователем набора."""
         return evaluate_problem(problem_from(scenario))
 
     def problem_from(scenario: Scenario):
@@ -245,7 +226,6 @@ def create_app(
 
     @api.post("/optimize", tags=["decision"])
     async def optimize(req: OptimizeRequest) -> Solution:
-        """Подбор оптимального набора выбранным алгоритмом."""
         if req.mode == "max_coverage" and req.budget is None:
             raise HTTPException(
                 status_code=422, detail="Для режима максимального покрытия нужен бюджет"
@@ -269,7 +249,6 @@ def create_app(
 
     @api.post("/pareto", tags=["decision"])
     async def pareto(req: OptimizeRequest) -> List[Solution]:
-        """Парето-фронт «стоимость / число закрытых требований»."""
         problem = problem_from(req.scenario)
         optimizer = optimizer_from(req.algorithm)
         event, wrapped = run_cancellable(lambda: optimizer.pareto(problem))
@@ -287,7 +266,6 @@ def create_app(
 
     @api.post("/pareto/3d", tags=["decision"])
     async def pareto_3d(req: OptimizeRequest) -> List[Solution]:
-        """Трёхкритериальный фронт: стоимость↓, срок внедрения↓, покрытие↑."""
         problem = problem_from(req.scenario)
         event, wrapped = run_cancellable(lambda: pareto_front_3d(problem))
         try:
@@ -300,9 +278,6 @@ def create_app(
             if app.state.opt_cancel is event:
                 app.state.opt_cancel = None
 
-    # ------------------------------------------------------------------ #
-    #  Администрирование
-    # ------------------------------------------------------------------ #
     @admin.get("/requirements/{req_id}")
     def get_requirement(req_id: str) -> Requirement:
         return repo.get_requirement(req_id)
@@ -387,7 +362,6 @@ def create_app(
 
     @admin.get("/gaps")
     def gaps() -> List[Requirement]:
-        """Требования, которые не закрывает ни одно средство или мера."""
         return repo.uncovered_requirements()
 
     @admin.get("/coverage/review.xlsx")
@@ -711,7 +685,6 @@ def create_app(
         refresh: bool = False,
         limit: int = Query(100, ge=1, le=1000),
     ) -> dict:
-        """Параметр limit задаёт размер порции, а не общий объём задачи."""
         try:
             result = registry.start(retry, limit, refresh)
         except ValueError as exc:
@@ -741,12 +714,8 @@ def create_app(
     app.include_router(api)
     app.include_router(admin)
 
-    # ------------------------------------------------------------------ #
-    #  Фронтенд: статические файлы из frontend/, если они есть
-    # ------------------------------------------------------------------ #
     front = paths.frontend_dir()
     if front.is_dir():
-        # Windows may take the JavaScript MIME type from the user's registry.
         mimetypes.add_type("text/javascript", ".js")
         app.mount("/static", StaticFiles(directory=front), name="static")
 

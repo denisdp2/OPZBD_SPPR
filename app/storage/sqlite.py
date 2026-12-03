@@ -1,5 +1,3 @@
-"""Хранилище справочников в SQLite."""
-
 from __future__ import annotations
 
 from contextlib import closing
@@ -148,7 +146,6 @@ class SQLiteRepository(Repository):
         return count
 
     def review_coverage(self, links, kind: ItemKind, *, apply: bool, has_errors: bool):
-        """Проверить связи и при подтверждении добавить их в одной транзакции."""
         added = existing = 0
         errors = []
         with closing(connect(self.path)) as con, con:

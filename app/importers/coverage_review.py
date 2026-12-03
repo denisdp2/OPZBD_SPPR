@@ -1,5 +1,3 @@
-"""Предложения по покрытию и обмен таблицами проверки."""
-
 from __future__ import annotations
 
 import re
@@ -98,7 +96,6 @@ def review_workbook(rows: Iterable[tuple]) -> bytes:
     last_row = 1
     for row in rows:
         last_row += 1
-        # Registry names and descriptions are data, including values beginning with "=".
         cells = []
         for value in row:
             cell = WriteOnlyCell(sheet, value=value)

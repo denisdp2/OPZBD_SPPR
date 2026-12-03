@@ -1,5 +1,3 @@
-"""Точный поиск ветвей и границ по булевым переменным выбора средств."""
-
 from __future__ import annotations
 
 from dataclasses import replace

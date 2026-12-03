@@ -1,5 +1,3 @@
-"""Расчёт покрытия и стоимости выбранного пользователем набора."""
-
 from __future__ import annotations
 
 from math import fsum
@@ -8,13 +6,6 @@ from app.core.models import EvaluationResult, Problem
 
 
 def evaluate(problem: Problem) -> EvaluationResult:
-    """Оценить уже разрешённую задачу, собранную функцией ``build_problem``.
-
-    ``Problem.items`` содержит только выбранные пользователем позиции, а их
-    ``covers`` уже развёрнуты до кодов рассматриваемых требований. Поэтому
-    оценка не обращается к БД и не пытается самостоятельно трактовать связи
-    каталога.
-    """
     requirement_ids = list(dict.fromkeys(problem.requirements))
     requirement_set = set(requirement_ids)
     mandatory_ids = list(dict.fromkeys(

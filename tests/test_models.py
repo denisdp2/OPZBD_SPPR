@@ -20,6 +20,5 @@ def test_unknown_kind_rejected():
 
 
 def test_extra_fields_rejected():
-    """Опечатка в имени поля должна давать ошибку, а не молча теряться."""
     with pytest.raises(ValidationError):
         Item(id="x", kind="tool", name="x", cover=["A"])

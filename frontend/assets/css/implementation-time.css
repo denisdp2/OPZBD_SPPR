@@ -1,4 +1,3 @@
-/* Дополнение для пользовательского срока внедрения. Палитра берётся из общей темы. */
 .stat-grid {
   grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
 }

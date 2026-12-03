@@ -106,7 +106,6 @@
 .toast.is-error { color: var(--danger); }
 .toast.is-success { color: var(--ok); }
 .toast-mark { margin-right: 6px; }
-/* Срок внедрения: третье поле затрат и сводная длительность. */
 .cost-editor { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .implementation-time-help { grid-column: 1 / -1; margin: -2px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .builder-duration { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }

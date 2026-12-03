@@ -1,5 +1,3 @@
-"""Комбинаторное жадное покрытие: цена за новое обязательное требование."""
-
 from __future__ import annotations
 
 from app.optimization.cancel import raise_if_stopped

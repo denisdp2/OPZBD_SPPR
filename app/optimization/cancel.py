@@ -1,5 +1,3 @@
-"""Остановка расчёта по кнопке пользователя."""
-
 from __future__ import annotations
 
 import contextvars
@@ -7,7 +5,7 @@ import threading
 
 
 class OptimizationCancelled(Exception):
-    """Пользователь остановил расчёт."""
+    pass
 
 
 _event: contextvars.ContextVar[threading.Event | None] = contextvars.ContextVar(

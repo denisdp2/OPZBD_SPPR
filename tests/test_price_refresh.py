@@ -36,7 +36,6 @@ def test_refresh_processes_all_250_links_in_batches(client, monkeypatch):
 
     async def collect(client, url):
         number = int(url.rsplit("/", 1)[1])
-        # Следующая порция начинается после сохранения всей предыдущей.
         if number > 100:
             assert set(range(1, 101)) <= saved
         if number > 200:

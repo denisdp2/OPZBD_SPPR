@@ -1,9 +1,3 @@
-"""Точка входа: поднимает локальный сервер и открывает браузер.
-
-По умолчанию сервер доступен только на этом компьютере (127.0.0.1).
-Адрес можно изменить параметром --host.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -67,7 +61,7 @@ def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
-    from app.api import create_app  # импорт здесь, чтобы --version работал мгновенно
+    from app.api import create_app
 
     port = args.port or free_port()
     url = f"http://127.0.0.1:{port}"
@@ -83,7 +77,6 @@ def main(argv: list[str] | None = None) -> None:
     server = uvicorn.Server(config)
 
     if sys.platform == "win32" and sys.version_info[:2] == (3, 8):
-        # The legacy Windows runtime can raise WinError 10054 in Proactor while closing sockets.
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
     print(f"СППР {__version__}")

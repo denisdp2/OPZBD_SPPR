@@ -1,5 +1,3 @@
-"""Независимые группы покрытия и ограничения точного поиска."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

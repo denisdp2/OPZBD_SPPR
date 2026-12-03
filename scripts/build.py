@@ -1,23 +1,3 @@
-"""Сборка портативной версии для Windows и Linux.
-
-Программа работает без установки, в том числе с флешки.
-
-    pip install -e .[build]
-    python scripts/build.py
-
-Результат: dist/SZI-<os>/ и архив dist/SZI-<os>.zip
-
-    SZI-<os>/
-    ├── szi/                 программа (PyInstaller, режим onedir)
-    ├── data/                база и сценарии (сохраняются между запусками)
-    ├── start-windows.bat  или  start-linux.sh
-    └── README.txt
-
-Кросс-компиляции нет: версию для Windows собирают на Windows, для Linux —
-на Linux (лучше на самой старой Ubuntu, где программа должна работать:
-сборка привязана к версии glibc). В GitHub Actions это делает release.yml.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -37,7 +17,6 @@ LAUNCHERS = ROOT / "scripts" / "launchers"
 
 def os_tag() -> str:
     if platform.system() == "Windows" and sys.version_info[:2] == (3, 8):
-        # Use the interpreter architecture, including when x86 Python runs on x64 Windows.
         return "windows-legacy-x64" if sys.maxsize > 2**32 else "windows-legacy-x86"
     return {"Windows": "windows", "Linux": "linux", "Darwin": "macos"}.get(
         platform.system(), platform.system().lower()
@@ -45,7 +24,7 @@ def os_tag() -> str:
 
 
 def run_pyinstaller() -> Path:
-    sep = os.pathsep  # ';' на Windows, ':' на Linux
+    sep = os.pathsep
     tag = os_tag()
     distpath = DIST / "pyinstaller" / tag
     workpath = ROOT / "build" / tag
@@ -58,10 +37,9 @@ def run_pyinstaller() -> Path:
         "--specpath", str(workpath),
         "--paths", str(ROOT),
         "--add-data", f"{ROOT / 'frontend'}{sep}frontend",
-        # uvicorn подгружает часть модулей по строковым именам
         "--collect-submodules", "uvicorn",
         str(ROOT / "run.py"),
-    ]  # fmt: skip
+    ]
     print(">", " ".join(cmd))
     subprocess.run(cmd, check=True)
     return distpath / "szi"
@@ -96,7 +74,7 @@ def assemble(app_dir: Path, firefox_dir: Optional[Path] = None) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Сборка портативной версии для Windows и Linux")
     parser.add_argument("--firefox-dir", type=Path, help="каталог Firefox ESR 115 для Windows")
     args = parser.parse_args()
     if args.firefox_dir is not None and (

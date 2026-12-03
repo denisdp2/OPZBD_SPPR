@@ -1,4 +1,3 @@
-/* Отдельная карточка трёхкритериального фронта Парето. Использует палитру workspace.css. */
 .pareto-3d-panel {
   margin-top: 18px;
 }
@@ -109,7 +108,6 @@
 }
 
 
-/* Наведение на точку: подробная карточка рядом с курсором. */
 .pareto-3d-tooltip {
   position: absolute;
   z-index: 5;
@@ -203,7 +201,6 @@
 }
 
 
-/* Фильтрация и выбор точек 3D-фронта Парето. */
 .pareto-3d-filter-panel {
   margin-top: 14px;
   border: 1px solid var(--line, #d8deea);

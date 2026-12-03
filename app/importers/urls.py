@@ -1,5 +1,3 @@
-"""Нормализация ссылок из выгрузок: Unicode, HTML-сущности и примечания."""
-
 from __future__ import annotations
 
 import html
@@ -27,7 +25,6 @@ def normalize_urls(value: str) -> list[str]:
             parsed = urlsplit(part)
             if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username:
                 continue
-            # httpx кодирует IDN и кириллицу, сохраняя уже закодированные %XX.
             url = str(httpx.URL(urlunsplit(parsed._replace(fragment=""))))
             if url not in result:
                 result.append(url)

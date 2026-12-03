@@ -1,5 +1,3 @@
-"""Эвристический разбор стоимости: сумма — подсказка для администратора, не тариф."""
-
 import asyncio
 import io
 import ipaddress
@@ -44,7 +42,6 @@ FREE = re.compile(
 
 
 def tls_context() -> ssl.SSLContext:
-    # Дополнительный доверенный CA можно задать явно; проверка TLS всегда включена.
     context = ssl.create_default_context()
     if os.environ.get("SZI_CA_BUNDLE"):
         context.load_verify_locations(os.environ["SZI_CA_BUNDLE"])
@@ -100,7 +97,6 @@ def find_prices(text: str) -> List[PriceCandidate]:
     found = []
     for match in PRICE.finditer(text):
         after = text[match.end() :]
-        # «15 р.м.» — количество рабочих мест, не сумма в рублях.
         if match["currency"].lower().startswith("р") and not match["currency"].lower().startswith(
             "руб"
         ):
@@ -125,7 +121,6 @@ def product_prices(content: bytes) -> List[PriceCandidate]:
     for tag in soup(["del", "s"]):
         tag.decompose()
     candidates = []
-    # Явные блоки цены текущего товара предпочтительнее случайных сумм в описании.
     for tag in soup.select(".product-price, [itemprop='price'], .product__price, .product_price"):
         container = tag.parent
         if container and container.select_one("[itemprop='priceCurrency']"):
@@ -187,7 +182,6 @@ def classify(content: bytes) -> PriceResult:
 
 
 async def validate_url(url: str) -> None:
-    """Выгрузка содержит внешние ссылки: локальные адреса загружать нельзя."""
     parsed = urlsplit(url)
     if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username:
         raise ValueError("Допустимы только внешние HTTP(S) ссылки без авторизации")

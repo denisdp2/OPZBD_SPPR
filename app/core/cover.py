@@ -1,5 +1,3 @@
-"""Сопоставление: мера закрывает требования, средство подходит под меры."""
-
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
@@ -12,12 +10,6 @@ def expand_covers(
     items: Sequence[Item],
     requirement_ids: Iterable[str] | None = None,
 ) -> list[str]:
-    """Вернуть id требований, которые закрывает элемент.
-
-    Оргмера (``kind="org"``) указывает в ``covers`` коды требований.
-    Средство (``kind="tool"``) может указывать коды мер (id оргмер) и/или
-    коды требований напрямую. Ссылки на меры разворачиваются в требования.
-    """
     known_reqs = set(requirement_ids) if requirement_ids is not None else None
     by_id = {entry.id: entry for entry in items}
     found: list[str] = []

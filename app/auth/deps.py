@@ -1,5 +1,3 @@
-"""Зависимости FastAPI: текущий пользователь и доступ только для администратора."""
-
 from __future__ import annotations
 
 from typing import Optional

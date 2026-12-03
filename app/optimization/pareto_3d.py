@@ -1,15 +1,3 @@
-"""Точный трёхкритериальный фронт Парето для сценария защиты.
-
-Критерии:
-- стоимость за период — минимизировать;
-- пользовательское время внедрения — минимизировать;
-- число закрытых требований — максимизировать.
-
-Алгоритм строит динамический фронт по маскам покрытия. Для каждой маски
-хранятся только недоминируемые пары (стоимость, время), после чего выполняется
-трёхкритериальная фильтрация итоговых решений.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -33,7 +21,6 @@ class _Label:
 
 
 def _insert_for_same_coverage(frontier: list[_Label], candidate: _Label) -> bool:
-    """Добавить метку, если она не доминируется при одинаковом покрытии."""
     for index, current in enumerate(frontier):
         if index % 1024 == 0:
             raise_if_stopped()
@@ -52,10 +39,8 @@ def _insert_for_same_coverage(frontier: list[_Label], candidate: _Label) -> bool
 
 
 class _FenwickMax:
-    """Fenwick tree для максимума покрытия на префиксе времени."""
 
     def __init__(self, size: int) -> None:
-        # -1 отличает пустой префикс от решения, закрывающего 0 требований.
         self._tree = [-1] * (size + 1)
 
     def update(self, index: int, value: int) -> None:
@@ -73,12 +58,6 @@ class _FenwickMax:
 
 
 def _global_frontier(solutions: list[Solution]) -> list[Solution]:
-    """Оставить недоминируемые точки в (cost min, days min, coverage max).
-
-    Допустимые решения имеют приоритет над недопустимыми, как и в обычном
-    двухкритериальном фронте проекта: недопустимое решение не может вытеснить
-    допустимое только за счёт более выгодных числовых показателей.
-    """
     unique: dict[tuple[float, float, int, bool], Solution] = {}
     for solution in solutions:
         key = (
@@ -98,8 +77,6 @@ def _global_frontier(solutions: list[Solution]) -> list[Solution]:
     feasible_tree = _FenwickMax(len(day_values))
     infeasible_tree = _FenwickMax(len(day_values))
 
-    # При равенстве стоимости сначала идут меньшие сроки, затем большее
-    # покрытие; допустимые варианты идут раньше недопустимых.
     rows.sort(
         key=lambda row: (
             float(row.cost),
@@ -138,16 +115,6 @@ def _global_frontier(solutions: list[Solution]) -> list[Solution]:
 
 
 def pareto_front_3d(problem: Problem, *, max_labels: int = _MAX_LABELS) -> list[Solution]:
-    """Вернуть точный недоминируемый фронт по стоимости, покрытию и времени.
-
-    Расчёт не перебирает все комбинации в лоб: после каждого кандидата
-    состояния объединяются по маске закрытых требований и внутри каждой маски
-    отбрасываются доминируемые пары «стоимость / время».
-
-    Для защиты от чрезмерного расхода памяти установлен лимит меток. При его
-    превышении API возвращает понятную ошибку, а не зависает и не выдаёт
-    неполный фронт за точный.
-    """
     instance = encode(problem)
     limits = SearchBudget()
 

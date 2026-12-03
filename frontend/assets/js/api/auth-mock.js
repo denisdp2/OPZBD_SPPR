@@ -1,4 +1,3 @@
-// Тестовые аккаунты хранятся в памяти до перезагрузки страницы.
 const accounts = new Map();
 
 function normalizeLogin(login) {
